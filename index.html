@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aamir Hashmi portfolio</title>
+<meta name="claude:search" content="A personal portfolio site for a software and machine-learning engineering student. The hero is a transit-map diagram where each coloured line is a track of work and each station is a project, internship or award; tapping a station jumps to its section. Below are the internship, projects with measured results drawn as bars, recognition, skills, education and contact details. Also called a developer portfolio, personal website or CV site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#0e1116,#f1f3f6);--mute:light-dark(#555d6b,#a0a8b6);
+  --rule:light-dark(#e2e5ea,#262c35);--track:light-dark(#eef0f3,#1c2129);
+  --red:#e6261f;--blue:light-dark(#0a5cff,#2f74ff);--amber:#ffb400;
+  --bband:light-dark(#0a5cff,#0b3fa8);--aband:light-dark(#ffb400,#d99a00)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-weight:800;line-height:1.05;margin:0}
+h1{font-size:clamp(40px,6vw,64px);letter-spacing:-.02em}
+h2{font-size:clamp(32px,4.4vw,48px);letter-spacing:-.015em}
+h3{font-size:clamp(24px,2.6vw,30px)}
+p{margin:0 0 1em}
+.band{padding-block:clamp(36px,5vw,80px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.scroll{overflow-x:auto}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:4px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+nav .wrap{display:flex;align-items:center;gap:20px;min-height:60px;flex-wrap:wrap}
+nav .me{display:flex;align-items:center;gap:10px;font-weight:800;text-decoration:none;margin-right:auto}
+.dot{width:26px;height:26px;border-radius:50%;border:5px solid var(--ink);background:var(--bg)}
+nav .links{display:flex;gap:4px;flex-wrap:wrap}
+nav .links a{text-decoration:none;font-weight:600;padding:10px 12px;border-radius:999px}
+nav .links a:hover{background:var(--track)}
+@media(max-width:560px){nav .links a{padding:10px 8px;font-size:15px}}
+
+/* hero */
+.hero .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:center}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.lede{font-size:clamp(18px,1.6vw,20px);color:var(--mute);max-width:36em;margin-top:18px}
+.lede b{color:var(--ink);font-weight:600}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid var(--ink);background:none;color:inherit;font:inherit;font-weight:600;cursor:pointer}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.btn:hover{transform:translateY(-1px)}
+.mapbox{border-radius:20px;background:var(--track);padding:clamp(8px,1.5vw,18px)}
+.map{display:block;width:100%;height:auto;min-width:600px}
+.map text{fill:var(--ink);font-family:Figtree,system-ui,sans-serif}
+.map .nm{font-size:15px;font-weight:800}
+.map .dt{font-size:12.5px;fill:var(--mute)}
+.map .lnname{font-size:12.5px;font-weight:700}
+.map a{cursor:pointer}
+.map a:hover .nm{text-decoration:underline}
+.map a:hover circle{r:9}
+.map .ln{transition:opacity .2s}
+.map:has(.ln:hover) .ln:not(:hover){opacity:.22}
+.cap{font-size:14px;color:var(--mute);margin:10px 4px 0}
+
+/* section heads */
+.head{display:flex;align-items:center;gap:14px;margin-bottom:clamp(24px,3vw,40px)}
+.bul{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:17px;color:#fff}
+.bul.r{background:var(--red)}.bul.b{background:#fff;color:var(--bband)}.bul.a{background:#0e1116;color:var(--amber)}.bul.k{background:var(--ink);color:var(--bg)}
+
+/* experience band */
+.blue{background:var(--bband);color:#fff}
+.blue .sub,.blue .meta{color:#dbe6ff}
+.xp{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
+@media(max-width:860px){.xp{grid-template-columns:minmax(0,1fr)}}
+.role{font-size:clamp(22px,2.4vw,28px);font-weight:800;line-height:1.15}
+.meta{font-size:15px;color:var(--mute);margin:6px 0 18px}
+ul.pts{margin:0;padding:0;list-style:none}
+ul.pts li{position:relative;padding-left:26px;margin-bottom:12px;max-width:62ch}
+ul.pts li::before{content:"";position:absolute;left:2px;top:.5em;width:10px;height:10px;border-radius:50%;border:3px solid currentColor}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 24px;align-content:start}
+.fig .n{font-size:clamp(40px,5vw,60px);font-weight:800;line-height:1;letter-spacing:-.02em}
+.fig .n small{font-size:.45em;font-weight:600;letter-spacing:0}
+.fig .l{font-size:15px;margin-top:6px}
+.fig.wide{grid-column:1/-1}
+.bar{height:12px;border-radius:6px;background:rgba(255,255,255,.25);margin-top:12px;overflow:hidden}
+.bar i{display:block;height:100%;background:#fff;border-radius:6px}
+
+/* projects */
+.proj{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);padding-block:clamp(28px,3.5vw,48px);border-top:3px solid var(--ink)}
+.proj:first-of-type{border-top:0;padding-top:0}
+@media(max-width:1000px){.proj{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.proj .pf{grid-column:1/-1}}
+@media(max-width:680px){.proj{grid-template-columns:minmax(0,1fr)}}
+.proj .ctx{font-size:15px;color:var(--mute);margin-top:10px}
+.tag{display:inline-block;margin-top:14px;padding:4px 12px;border-radius:999px;background:var(--red);color:#fff;font-size:14px;font-weight:600}
+.plinks{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.plinks a{font-weight:600;font-size:15px;padding:8px 14px;border-radius:999px;border:2px solid var(--ink);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.plinks a:hover{background:var(--ink);color:var(--bg)}
+.pf{background:var(--track);border-radius:16px;padding:20px}
+.pf h4{margin:0 0 4px;font-size:15px;font-weight:700}
+.pf .note{font-size:13.5px;color:var(--mute);margin:0 0 12px}
+.row{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3.4em;gap:10px;align-items:center;font-size:14.5px;margin-bottom:8px}
+.row .t{height:14px;border-radius:7px;background:var(--bg);overflow:hidden}
+.row .t i{display:block;height:100%;border-radius:7px;background:var(--red)}
+.row .t i.dim{background:var(--mute);opacity:.55}
+.row b{text-align:right;font-variant-numeric:tabular-nums}
+.pf + .pf,.pf .grp + .grp{margin-top:18px}
+.big{font-size:clamp(56px,7vw,84px);font-weight:800;line-height:.95;color:var(--red);letter-spacing:-.03em}
+.mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.mini div{font-size:13.5px;color:var(--mute);line-height:1.35}
+.mini b{display:block;font-size:22px;color:var(--ink);font-weight:800}
+.steps{list-style:none;margin:0;padding:0;position:relative}
+.steps::before{content:"";position:absolute;left:10px;top:12px;bottom:12px;width:6px;border-radius:3px;background:var(--red)}
+.steps li{position:relative;padding:6px 0 6px 38px;font-size:15px}
+.steps li::before{content:"";position:absolute;left:3px;top:9px;width:20px;height:20px;border-radius:50%;background:var(--bg);border:4px solid var(--red)}
+.steps b{display:block;font-size:15.5px}
+
+/* recognition */
+.amber{background:var(--aband);color:#0e1116}
+.awards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,3vw,40px)}
+@media(max-width:960px){.awards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.awards{grid-template-columns:minmax(0,1fr)}}
+.award{border-top:6px solid #0e1116;padding-top:16px}
+.award .n{font-size:clamp(36px,4.4vw,54px);font-weight:800;line-height:1;letter-spacing:-.02em}
+.award .w{font-weight:700;margin-top:10px;font-size:18px;line-height:1.25}
+.award .d{font-size:15px;margin-top:6px}
+
+/* skills + education */
+.se{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
+@media(max-width:860px){.se{grid-template-columns:minmax(0,1fr)}}
+.sk{margin-bottom:22px}
+.sk h4{margin:0 0 10px;font-size:15px;font-weight:700;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{padding:6px 13px;border-radius:999px;border:2px solid var(--rule);font-size:15px;font-weight:500}
+.chips.r span{border-color:color-mix(in srgb,var(--red) 55%,transparent)}
+.chips.b span{border-color:color-mix(in srgb,var(--blue) 55%,transparent)}
+.edu .cg{font-size:clamp(56px,7vw,84px);font-weight:800;line-height:.95;letter-spacing:-.03em}
+.edu .cg small{font-size:.35em;font-weight:600;color:var(--mute);letter-spacing:0}
+.sg{margin-top:20px}
+.sg .row .t i{background:var(--ink)}
+.sg .row .t i.hi{background:var(--blue)}
+.school{margin-top:24px;padding-top:18px;border-top:1px solid var(--rule);font-size:15.5px}
+
+/* contact */
+footer{background:#0e1116;color:#f1f3f6;border-top:1px solid #262c35}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:end}
+@media(max-width:760px){footer .wrap{grid-template-columns:minmax(0,1fr)}}
+footer .mail{font-size:clamp(22px,3.4vw,38px);font-weight:800;word-break:break-all;margin:18px 0 0}
+footer .btn{border-color:#f1f3f6}
+footer .btn.solid{background:#f1f3f6;color:#0e1116}
+footer .fine{font-size:14px;color:#a0a8b6;margin-top:36px}
+#copied{font-size:14px;color:var(--amber);min-height:1.4em;margin-top:8px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:hover{transform:none}.map .ln{transition:none}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap band" style="padding-block:0">
+    <a class="me" href="#top"><span class="dot"></span>Aamir Hashmi</a>
+    <div class="links">
+      <a href="#work">Work</a><a href="#projects">Projects</a><a href="#recognition">Recognition</a><a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="band hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Aamir Hashmi</h1>
+      <p class="lede">B.Tech in Electrical and Computer Engineering at Jamia Millia Islamia, Honours in AI &amp; ML, class of 2028.</p>
+      <p class="lede">Right now I <b>lead a 3-intern team building three deployed Next.js apps</b> at Back2Basics. Alongside it I build computer-vision, reinforcement-learning and LLM systems, and <b>every one of them comes with its own evaluation.</b></p>
+      <div class="btns">
+        <a class="btn solid" href="#work">See the work</a>
+        <a class="btn" href="https://github.com/OkayWheresAamir">GitHub</a>
+        <a class="btn" href="https://linkedin.com/in/aamirh1">LinkedIn</a>
+      </div>
+    </div>
+    <div>
+      <div class="mapbox scroll">
+        <svg class="map" viewBox="0 0 760 360" role="img" aria-label="Transit map of my work: an AI and ML line, a software line and a leadership line, all starting at Jamia Millia Islamia in 2024 and meeting at today.">
+          <!-- ML & AI line -->
+          <g class="ln">
+            <path id="pr" d="M70 180 L150 100 L510 100 L590 180" fill="none" stroke="var(--red)" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/>
+            <text class="lnname" transform="rotate(-45 104 132)" x="104" y="132" text-anchor="middle" style="fill:var(--red)">ML &amp; AI</text>
+            <a href="#kickcoach"><circle cx="190" cy="100" r="7" fill="var(--bg)" stroke="var(--red)" stroke-width="4"/><text class="nm" x="190" y="78" text-anchor="middle">KickCoach</text><text class="dt" x="190" y="60" text-anchor="middle">Feb 2026</text></a>
+            <a href="#flowsense"><circle cx="290" cy="100" r="7" fill="var(--bg)" stroke="var(--red)" stroke-width="4"/><text class="nm" x="290" y="78" text-anchor="middle">FlowSense</text><text class="dt" x="290" y="60" text-anchor="middle">Mar 2026</text></a>
+            <a href="#narada"><circle cx="390" cy="100" r="7" fill="var(--bg)" stroke="var(--red)" stroke-width="4"/><text class="nm" x="390" y="78" text-anchor="middle">NARADA</text><text class="dt" x="390" y="60" text-anchor="middle">Aug 2026</text></a>
+            <a href="#kickcoach"><circle cx="490" cy="100" r="7" fill="var(--bg)" stroke="var(--red)" stroke-width="4"/><text class="nm" x="490" y="78" text-anchor="middle">KickCoach v2</text><text class="dt" x="490" y="60" text-anchor="middle">Nov 2026</text></a>
+          </g>
+          <!-- Leadership line -->
+          <g class="ln">
+            <path id="pa" d="M70 180 L150 260 L510 260 L590 180" fill="none" stroke="var(--amber)" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/>
+            <text class="lnname" transform="rotate(45 98 236)" x="98" y="236" text-anchor="middle" style="fill:#b37e00">Leadership</text>
+            <a href="#recognition"><circle cx="200" cy="260" r="7" fill="var(--bg)" stroke="var(--amber)" stroke-width="4"/><text class="nm" x="200" y="292" text-anchor="middle">Case Crackers</text><text class="dt" x="200" y="310" text-anchor="middle">2025 · 2nd of 360+</text></a>
+            <a href="#recognition"><circle cx="330" cy="260" r="7" fill="var(--bg)" stroke="var(--amber)" stroke-width="4"/><text class="nm" x="330" y="292" text-anchor="middle">India Innovates</text><text class="dt" x="330" y="310" text-anchor="middle">Mar 2026 · team lead</text></a>
+            <a href="#recognition"><circle cx="460" cy="260" r="7" fill="var(--bg)" stroke="var(--amber)" stroke-width="4"/><text class="nm" x="460" y="292" text-anchor="middle">180DC</text><text class="dt" x="460" y="310" text-anchor="middle">2026 · project manager</text></a>
+          </g>
+          <!-- Software line -->
+          <g class="ln">
+            <path id="pb" d="M70 180 L590 180" fill="none" stroke="var(--blue)" stroke-width="12" stroke-linecap="round"/>
+            <text class="lnname" x="170" y="168" style="fill:var(--blue)">Software</text>
+            <a href="#work"><circle cx="330" cy="180" r="7" fill="var(--bg)" stroke="var(--blue)" stroke-width="4"/><text class="nm" x="330" y="210" text-anchor="middle">Back2Basics</text><text class="dt" x="330" y="227" text-anchor="middle">Jun 2026 · intern</text></a>
+            <a href="#work"><circle cx="460" cy="180" r="7" fill="var(--bg)" stroke="var(--blue)" stroke-width="4"/><text class="nm" x="460" y="210" text-anchor="middle">Sole developer</text><text class="dt" x="460" y="227" text-anchor="middle">Sep 2026</text></a>
+          </g>
+          <!-- next -->
+          <path d="M604 180 L740 180" stroke="var(--ink)" stroke-width="5" stroke-dasharray="2 10" stroke-linecap="round" opacity=".6"/>
+          <text class="nm" x="672" y="164" text-anchor="middle">Next stop</text>
+          <text class="dt" x="672" y="206" text-anchor="middle">AI engineering</text>
+          <!-- interchanges -->
+          <a href="#education"><circle cx="70" cy="180" r="14" fill="var(--bg)" stroke="var(--ink)" stroke-width="5"/><text class="nm" x="34" y="150" text-anchor="middle">JMI</text><text class="dt" x="34" y="214" text-anchor="middle">2024</text></a>
+          <circle cx="590" cy="180" r="14" fill="var(--bg)" stroke="var(--ink)" stroke-width="5"/>
+          <!-- trains -->
+          <g class="train"><rect x="-11" y="-5" width="22" height="10" rx="5" fill="var(--ink)"/><animateMotion dur="11s" repeatCount="indefinite" rotate="auto"><mpath href="#pr"/></animateMotion></g>
+          <g class="train"><rect x="-11" y="-5" width="22" height="10" rx="5" fill="var(--ink)"/><animateMotion dur="8s" begin="-3s" repeatCount="indefinite" rotate="auto"><mpath href="#pb"/></animateMotion></g>
+          <g class="train"><rect x="-11" y="-5" width="22" height="10" rx="5" fill="var(--ink)"/><animateMotion dur="13s" begin="-6s" repeatCount="indefinite" rotate="auto"><mpath href="#pa"/></animateMotion></g>
+        </svg>
+      </div>
+      <p class="cap">Each line is a track of work, with stations in date order. Hover a line to follow it; tap a station to jump to it.</p>
+    </div>
+  </div>
+</header>
+
+<section class="band blue" id="work">
+  <div class="wrap">
+    <div class="head"><span class="bul b">SW</span><h2>Work</h2></div>
+    <div class="xp">
+      <div>
+        <div class="role">Product Manager &amp; Development Intern, Back2Basics</div>
+        <div class="meta">Jun 2026 – present · remote · sole active developer since September 2026</div>
+        <ul class="pts" id="b2b"></ul>
+      </div>
+      <div class="figs">
+        <div class="fig wide"><div class="n">149 <small>of 208 commits</small></div><div class="bar"><i style="width:71.6%"></i></div><div class="l">I wrote most of the code on a battery-recovery platform built by a 3-intern team.</div></div>
+        <div class="fig"><div class="n">3</div><div class="l">deployed Next.js apps: vendor, field agent and admin, 84 pages in all</div></div>
+        <div class="fig"><div class="n">416</div><div class="l">Vitest test cases; I wrote 25 of the 27 test files</div></div>
+        <div class="fig"><div class="n">19</div><div class="l">PostgreSQL row-level security policies</div></div>
+        <div class="fig"><div class="n">9</div><div class="l">pickup stages, booking to certification, every move status-guarded</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="projects">
+  <div class="wrap">
+    <div class="head"><span class="bul r">AI</span><h2>Projects</h2></div>
+
+    <article class="proj" id="kickcoach">
+      <div>
+        <h3>KickCoach</h3>
+        <div class="ctx">An AI football-kick coach · Feb – Nov 2026<br>Led the ML architecture at the hackathon, then rebuilt it solo</div>
+        <span class="tag">3rd place, Synapse AI Hackathon, DTU</span>
+        <div class="plinks"><a href="https://okaywheresaamir--kickcoach-web.us-east.modal.run">Live demo</a></div>
+      </div>
+      <ul class="pts" data-k="kc"></ul>
+      <div>
+        <div class="pf">
+          <div class="grp">
+            <h4>Knee-angle error at ball contact</h4>
+            <p class="note">Mean absolute error on 19 hand-labelled clips. Lower is better.</p>
+            <div class="row"><span>Hackathon build</span><span class="t"><i class="dim" style="width:64%"></i></span><b>12.8°</b></div>
+            <div class="row"><span>Rebuild</span><span class="t"><i style="width:17%"></i></span><b>3.4°</b></div>
+          </div>
+          <div class="grp">
+            <h4>Can an LLM do the measuring?</h4>
+            <p class="note">Knee-angle error against 516 hand-labelled keypoints.</p>
+            <div class="row"><span>Gemini (r = 0.27)</span><span class="t"><i class="dim" style="width:92.5%"></i></span><b>18.5°</b></div>
+            <div class="row"><span>Pipeline (r = 0.93)</span><span class="t"><i style="width:13.5%"></i></span><b>2.7°</b></div>
+          </div>
+          <div class="mini"><div><b>16/16</b>right tool picks in coach chat</div><div><b>55/55</b>numbers in answers came from tools</div><div><b>301</b>tests</div></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="proj" id="narada">
+      <div>
+        <h3>NARADA</h3>
+        <div class="ctx">A reinforcement-learning scan scheduler for electronic-warfare receivers · Aug – Sep 2026<br>6-member team; I led architecture and evaluation</div>
+        <span class="tag">Smart India Hackathon 2026, DRDO problem</span>
+        <div class="plinks"><a href="https://github.com/OkayWheresAamir/SIH26055">GitHub</a></div>
+      </div>
+      <ul class="pts" data-k="na"></ul>
+      <div>
+        <div class="pf">
+          <div class="big">81.9%</div>
+          <p class="note" style="margin-top:10px">of 171 paired episodes where the team's recurrent PPO agent beat round-robin on intercept ratio and intercept time together</p>
+          <div class="row" style="grid-template-columns:minmax(0,1fr)"><span class="t"><i style="width:81.9%"></i></span></div>
+          <div class="mini"><div><b>33</b>schedulers benchmarked</div><div><b>5,643</b>evaluation episodes</div><div><b>0.685</b>out-of-sample MCC</div></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="proj" id="flowsense">
+      <div>
+        <h3>FlowSense</h3>
+        <div class="ctx">Video-based adaptive traffic-signal control · Mar 2026<br>Team lead</div>
+        <span class="tag">India Innovates 2026, on-site round</span>
+        <div class="plinks"><a href="https://github.com/OkayWheresAamir/traffic-management-system-withOpenCV">GitHub</a></div>
+      </div>
+      <ul class="pts" data-k="fs"></ul>
+      <div>
+        <div class="pf">
+          <h4>From camera to green light</h4>
+          <p class="note">Shown on a simulated 3-junction corridor.</p>
+          <ol class="steps">
+            <li><b>Traffic video</b>one feed per approach</li>
+            <li><b>YOLOv8 + tracking</b>detect and follow each vehicle</li>
+            <li><b>Traffic state</b>queue length, arrival and departure rates, as JSONL</li>
+            <li><b>Pressure controller</b>min/max green, hysteresis, emergency pre-clearing</li>
+          </ol>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="band amber" id="recognition">
+  <div class="wrap">
+    <div class="head"><span class="bul a">LD</span><h2>Recognition and leadership</h2></div>
+    <div class="awards" id="awards"></div>
+  </div>
+</section>
+
+<section class="band" id="education">
+  <div class="wrap se">
+    <div>
+      <div class="head"><span class="bul k">SK</span><h2>Skills</h2></div>
+      <div id="skills"></div>
+    </div>
+    <div class="edu">
+      <div class="head"><span class="bul k">ED</span><h2>Education</h2></div>
+      <div class="role">Jamia Millia Islamia, New Delhi</div>
+      <div class="meta">B.Tech, Electrical and Computer Engineering (Honours in AI &amp; ML) · 2024 – 2028</div>
+      <div class="cg">8.57<small> / 10 CGPA, semesters 1–4</small></div>
+      <div class="sg pf">
+        <h4>SGPA by semester</h4>
+        <p class="note">Out of 10.</p>
+        <div id="sgpa"></div>
+      </div>
+      <div class="school"><b>New Horizon School</b> · CBSE Class XII (2024): 93% · Class X (2022): 92.6%</div>
+    </div>
+  </div>
+</section>
+
+<footer class="band" id="contact">
+  <div class="wrap">
+    <div>
+      <div class="head" style="margin-bottom:0"><span class="bul" style="background:#f1f3f6;color:#0e1116">HI</span><h2>Contact</h2></div>
+      <p class="mail">hashmi.aamir@outlook.com</p>
+      <div id="copied" aria-live="polite"></div>
+    </div>
+    <div class="btns">
+      <button class="btn solid" id="copy" type="button">Copy email</button>
+      <a class="btn" href="https://github.com/OkayWheresAamir">GitHub</a>
+      <a class="btn" href="https://linkedin.com/in/aamirh1">LinkedIn</a>
+    </div>
+  </div>
+  <div class="wrap"><p class="fine">Aamir Hashmi · updated December 2026</p></div>
+</footer>
+
+<script>
+{
+  const pts = {
+    b2b: [
+      "Lead a 3-intern team: run stakeholder demos, assign work, and write most of the code.",
+      "Designed a 6-layer pricing and recovery-pathway decision engine (damage scoring, safety and state-of-health gating, reuse/refurbish/recycle economics) as pure, unit-tested TypeScript functions.",
+      "Implemented authentication and access control across all 3 apps: Supabase email-OTP and Google sign-in, a shared role-gating middleware, server-side admin checks, and 19 PostgreSQL row-level security policies.",
+      "Engineered the 9-stage pickup lifecycle with status-guarded conditional writes that reject illegal or concurrent transitions, plus an admin audit log.",
+      "Wrote a smoke harness that signs in as each role and checks every app's routes for errors, cross-role data leaks, and broken PDF/CSV exports.",
+      "Migrated the codebase to a Turborepo monorepo and fixed Vercel deploy blockers: Prisma's query engine missing from monorepo builds, and auth redirects that broke PWA installs."
+    ],
+    kc: [
+      "Designed the ML pipeline: pose estimation extracts kick features from video, compares them with pro reference profiles, and Gemini turns the gaps into coaching feedback.",
+      "Audited the hackathon build, found a letterbox bug that skewed every angle, and rebuilt it with ball-contact detection and RTMPose.",
+      "Benchmarked Gemini as the measuring tool and kept it out of measurement: the LLM explains numbers but never makes them.",
+      "Grounded feedback in 32 hand-verified literature norms and retrieved coaching passages (Recall@3 0.56 vs 0.46 filter-only, 9 queries); a validator rejects any unsupported number or citation.",
+      "Built a tool-calling coach chat whose 4 read-only tools compute every number.",
+      "Deployed a public FastAPI demo on Modal with a polled job queue; it refuses badly filmed clips instead of guessing, and every evaluation reruns from committed caches in one command."
+    ],
+    na: [
+      "Designed and built the team's Gymnasium RF environment from 184 HDF5 radar recordings (Turing synthetic dataset): a scenario generator, a 36-band, 50 ms-slot truth grid, and a noisy threshold receiver.",
+      "Validated the simulator with 4 pre-registered gates and built a 7-baseline ladder, including a reimplementation of a published scheduler (Apfeld et al., 2016).",
+      "Co-designed the recurrent PPO scheduler and its paired evaluation harness.",
+      "Implemented BM25 search from scratch with page citations over a 564-page corpus (recall@10 0.864, n = 22)."
+    ],
+    fs: [
+      "Built a video pipeline with YOLOv8 detection and multi-object tracking that estimates queue length and arrival and departure rates per approach, logged as structured JSONL traffic state.",
+      "Implemented a pressure-based signal controller with min/max green times, hysteresis, and emergency-vehicle corridor pre-clearing, demonstrated in a Streamlit dashboard."
+    ]
+  };
+  const li = a => a.map(t => `<li>${t}</li>`).join('');
+  document.getElementById('b2b').innerHTML = li(pts.b2b);
+  document.querySelectorAll('[data-k]').forEach(u => u.innerHTML = li(pts[u.dataset.k]));
+
+  const awards = [
+    ["3rd", "Synapse AI Hackathon, Delhi Technological University", "Feb 2026 · led the ML architecture for KickCoach"],
+    ["2nd", "Case Crackers 2025, 180 Degrees Consulting JMI", "out of 360+ registrants"],
+    ["Lead", "India Innovates 2026, Municipal Corporation of Delhi", "FlowSense selected for the on-site round"],
+    ["PM", "Project Manager, 180 Degrees Consulting JMI", "2026 · managed the client engagement for Niine"]
+  ];
+  document.getElementById('awards').innerHTML = awards.map(([n, w, d]) =>
+    `<div class="award"><div class="n">${n}</div><div class="w">${w}</div><div class="d">${d}</div></div>`).join('');
+
+  const skills = [
+    ["AI & ML", "r", ["LLM engineering", "Structured outputs", "Tool calling", "Embedding & BM25 retrieval", "LLM evaluation", "Reinforcement learning (Stable-Baselines3)", "Gymnasium", "RTMPose", "YOLOv8", "OpenCV", "Gemini API", "NumPy", "pandas"]],
+    ["Web & backend", "b", ["Next.js", "React", "Node.js", "FastAPI", "Prisma", "PostgreSQL", "Supabase", "Tailwind CSS"]],
+    ["Languages", "", ["Python", "TypeScript", "JavaScript", "C++", "SQL"]],
+    ["Testing & tools", "", ["pytest", "Vitest", "Git", "Modal", "Vercel", "Turborepo", "Claude Code"]]
+  ];
+  document.getElementById('skills').innerHTML = skills.map(([h, c, xs]) =>
+    `<div class="sk"><h4>${h}</h4><div class="chips ${c}">${xs.map(x => `<span>${x}</span>`).join('')}</div></div>`).join('');
+
+  const sg = [["Semester 1", 8.27], ["Semester 2", 7.95], ["Semester 3", 8.91], ["Semester 4", 9.15]];
+  document.getElementById('sgpa').innerHTML = sg.map(([s, v], i) =>
+    `<div class="row"><span>${s}</span><span class="t"><i class="${i === 3 ? 'hi' : ''}" style="width:${v * 10}%"></i></span><b>${v.toFixed(2)}</b></div>`).join('');
+
+  const out = document.getElementById('copied');
+  document.getElementById('copy').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText('hashmi.aamir@outlook.com'); out.textContent = 'Copied.'; }
+    catch (e) { out.textContent = 'Copy was blocked here; select the address above instead.'; }
+  });
+
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches)
+    document.querySelectorAll('.train').forEach(t => t.remove());
+}
+</script>
+</body>
+</html>
